@@ -1,0 +1,17 @@
+{
+  "model_version": "1.0.0",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "tfidf": {
+    "ngram_range": [1, 2],
+    "max_features": 5000,
+    "sublinear_tf": true
+  },
+  "svd_components": 32,
+  "classifier": {
+    "C": 1.5,
+    "max_iter": 600,
+    "class_weight": "balanced"
+  },
+  "anchor_repeat": 6
+}

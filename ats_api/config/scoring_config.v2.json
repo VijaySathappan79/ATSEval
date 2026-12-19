@@ -1,0 +1,93 @@
+{
+  "version": "2.0.0",
+  "mode_weights": {
+    "resume_only": {
+      "skill_depth": "0.25",
+      "impact_execution": "0.25",
+      "evidence_consistency": "0.15",
+      "structure_timeline": "0.15",
+      "ocr_hygiene": "0.12",
+      "contact_completeness": "0.08",
+      "role_alignment": "0.00"
+    },
+    "job_description": {
+      "skill_depth": "0.18",
+      "impact_execution": "0.18",
+      "evidence_consistency": "0.12",
+      "structure_timeline": "0.12",
+      "ocr_hygiene": "0.08",
+      "contact_completeness": "0.06",
+      "role_alignment": "0.26"
+    }
+  },
+  "overall_weights": {
+    "structure": 0.14,
+    "keyword_richness": 0.22,
+    "impact": 0.22,
+    "readability_and_ocr": 0.10
+  },
+  "structure_weights": {
+    "core_sections": ["summary", "experience", "projects", "skills", "education"],
+    "core_sections_max_points": 60.0,
+    "certifications_bonus": 5.0,
+    "projects_fresher_bonus": 5.0,
+    "contact_fields": ["email", "phone", "linkedin", "github"],
+    "required_contact_fields": ["email", "phone"],
+    "optional_contact_fields": ["linkedin", "github", "portfolio", "location"],
+    "contact_points_per_required": 50.0,
+    "contact_points_per_optional": 0.0,
+    "timeline_present_points": 20.0,
+    "timeline_missing_points": 0.0,
+    "timeline_format_penalty": 5.0
+  },
+  "keyword_weights": {
+    "high_value_categories": ["hard_skill", "tool_framework", "certification"],
+    "high_value_multiplier": 1.25,
+    "soft_skill_multiplier": 0.55,
+    "domain_concept_multiplier": 0.75,
+    "role_core_multiplier": 1.3,
+    "cross_validated_multiplier": 1.35,
+    "applied_only_multiplier": 1.15,
+    "diminishing_returns_max_freq": 4,
+    "diminishing_returns_step": 0.25,
+    "target_raw_points": 34.0,
+    "stuffing_threshold": 8,
+    "stuffing_penalty_per_term": 5.0,
+    "stuffing_penalty_cap": 15.0
+  },
+  "impact_weights": {
+    "points_per_quantified_bullet": 12.5,
+    "quantified_bullets_cap": 50.0,
+    "points_per_strong_verb": 5.0,
+    "strong_verbs_cap": 35.0,
+    "optimal_bullet_words_min": 10.0,
+    "optimal_bullet_words_max": 32.0,
+    "optimal_clarity_points": 15.0,
+    "fallback_clarity_points": 8.0,
+    "penalty_per_weak_phrase": 6.0,
+    "weak_phrase_penalty_cap": 20.0,
+    "long_bullet_words_threshold": 40,
+    "short_bullet_words_threshold": 6
+  },
+  "readability_weights": {
+    "penalty_per_ocr_issue": 9.0,
+    "ocr_penalty_cap": 45.0,
+    "min_word_count": 120,
+    "short_resume_penalty": 0.0,
+    "max_word_count": 1200,
+    "long_resume_penalty": 0.0
+  },
+  "consistency_weights": {
+    "corroboration": 0.4,
+    "relevance": 0.6
+  },
+  "dimension_criteria": {
+    "skill_depth": "Configured taxonomy skills weighted by cross-validation & diminishing returns",
+    "impact_execution": "Quantified achievement bullets + strong action verbs + clarity - weak phrases",
+    "evidence_consistency": "Single evidence_map alignment + cross-section skill corroboration",
+    "structure_timeline": "100-pt structure rubric (sections, contact, organisation, length, consistency)",
+    "ocr_hygiene": "100 minus OCR/wrap/column/symbol penalties (no universal word-count penalty)",
+    "contact_completeness": "Required contact fields; optional links not penalized",
+    "role_alignment": "JD requirement match (job_description mode) or informational only (0.00 in resume_only)"
+  }
+}

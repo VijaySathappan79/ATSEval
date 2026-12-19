@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "provenance": {
+    "source": "Curated multilingual resume conventions (aligned with ESCO/O*NET occupational terminology structure)",
+    "license": "MIT",
+    "retrieved_at": "2026-12-18",
+    "attribution": "ATSEval Project (extensible via ESCO/O*NET licensed exports)"
+  },
+  "supported_locales": ["en", "de", "fr", "es"],
+  "languages": {
+    "en": {
+      "name": "English",
+      "markers": ["experience", "education", "skills", "summary", "projects", "and", "with", "using"],
+      "section_headings": {
+        "summary": ["summary", "professional summary", "objective", "profile", "about me"],
+        "experience": ["experience", "work experience", "professional experience", "employment history"],
+        "projects": ["projects", "selected projects", "personal projects"],
+        "skills": ["skills", "technical skills", "core competencies", "technologies"],
+        "education": ["education", "academic background", "qualifications"],
+        "certifications": ["certifications", "certificates", "licenses & certifications"],
+        "interests": ["interests", "areas of interest", "technical interests"]
+      },
+      "months": {
+        "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+        "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+        "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+        "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12
+      },
+      "qualifications": ["B.Tech", "M.Tech", "B.E.", "M.E.", "B.Sc", "M.Sc", "BCA", "MCA", "MBA", "Ph.D"]
+    },
+    "de": {
+      "name": "German",
+      "markers": ["berufserfahrung", "ausbildung", "fähigkeiten", "kenntnisse", "projekte", "zusammenfassung", "und", "mit", "bei"],
+      "section_headings": {
+        "summary": ["zusammenfassung", "profil", "kurzprofil", "über mich"],
+        "experience": ["berufserfahrung", "praxiserfahrung", "arbeitserfahrung"],
+        "projects": ["projekte", "ausgewählte projekte"],
+        "skills": ["fähigkeiten", "kenntnisse", "technische fähigkeiten", "kompetenzen"],
+        "education": ["ausbildung", "studium", "bildungsweg"],
+        "certifications": ["zertifikate", "zertifizierungen"],
+        "interests": ["interessen", "interessengebiete"]
+      },
+      "months": {
+        "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3,
+        "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
+        "august": 8, "aug": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
+        "november": 11, "nov": 11, "dezember": 12, "dez": 12
+      },
+      "qualifications": ["Diplom-Informatiker", "Diplom", "Abitur", "Bachelor of Science", "Master of Science", "B.Sc", "M.Sc"]
+    },
+    "fr": {
+      "name": "French",
+      "markers": ["expérience", "formation", "compétences", "projets", "résumé", "avec", "pour", "dans"],
+      "section_headings": {
+        "summary": ["résumé", "profil", "objectif"],
+        "experience": ["expérience", "expérience professionnelle", "parcours professionnel"],
+        "projects": ["projets", "projets personnels"],
+        "skills": ["compétences", "compétences techniques"],
+        "education": ["formation", "éducation", "études"],
+        "certifications": ["certifications", "certificats"],
+        "interests": ["centres d'intérêt", "intérêts"]
+      },
+      "months": {
+        "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4,
+        "mai": 5, "juin": 6, "juillet": 7, "août": 8, "aout": 8,
+        "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12
+      },
+      "qualifications": ["Licence", "Master", "Diplôme d'Ingénieur", "Baccalauréat", "Doctorat"]
+    },
+    "es": {
+      "name": "Spanish",
+      "markers": ["experiencia", "educación", "habilidades", "proyectos", "resumen", "con", "para", "en"],
+      "section_headings": {
+        "summary": ["resumen", "perfil", "objetivo"],
+        "experience": ["experiencia", "experiencia laboral", "experiencia profesional"],
+        "projects": ["proyectos", "proyectos destacados"],
+        "skills": ["habilidades", "competencias", "habilidades técnicas"],
+        "education": ["educación", "formación académica"],
+        "certifications": ["certificaciones", "certificados"],
+        "interests": ["intereses", "áreas de interés"]
+      },
+      "months": {
+        "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
+        "julio": 7, "agosto": 8, "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12
+      },
+      "qualifications": ["Ingeniero", "Licenciatura", "Grado", "Máster", "Doctorado"]
+    }
+  }
+}

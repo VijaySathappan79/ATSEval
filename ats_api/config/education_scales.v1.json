@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "provenance": {
+    "source": "Curated regional qualification & grading-scale conventions",
+    "license": "MIT",
+    "retrieved_at": "2026-12-18"
+  },
+  "qualifications": {
+    "B.Tech": {"level": "bachelor", "region": "IN/Global"},
+    "M.Tech": {"level": "master", "region": "IN/Global"},
+    "B.E.": {"level": "bachelor", "region": "IN/Global"},
+    "M.E.": {"level": "master", "region": "IN/Global"},
+    "B.Sc": {"level": "bachelor", "region": "Global"},
+    "M.Sc": {"level": "master", "region": "Global"},
+    "BCA": {"level": "bachelor", "region": "IN"},
+    "MCA": {"level": "master", "region": "IN"},
+    "MBA": {"level": "master", "region": "Global"},
+    "Ph.D": {"level": "doctoral", "region": "Global"},
+    "Bachelor": {"level": "bachelor", "region": "Global"},
+    "Master": {"level": "master", "region": "Global"},
+    "Diplom-Informatiker": {"level": "master_equivalent", "region": "DE/DACH"},
+    "Abitur": {"level": "secondary", "region": "DE/DACH"},
+    "Licence": {"level": "bachelor", "region": "FR"},
+    "Ingeniero": {"level": "bachelor_or_master", "region": "ES/LATAM"},
+    "Associate": {"level": "associate", "region": "US/Global"},
+    "Certificate": {"level": "certificate", "region": "Global"}
+  },
+  "grading_scales": {
+    "4.0_gpa": {"pattern": "\\b([0-3](?:\\.\\d{1,2})?|4\\.0{1,2})\\s*/\\s*4(?:\\.0{1,2})?\\b", "description": "4.0 GPA scale (as stated)"},
+    "10.0_cgpa": {"pattern": "\\b([0-9](?:\\.\\d{1,2})?|10\\.0{1,2})\\s*/\\s*10(?:\\.0{1,2})?\\b", "description": "10.0 CGPA scale (as stated)"},
+    "percentage": {"pattern": "\\b(\\d{1,3}(?:\\.\\d{1,2})?)\\s*%", "description": "Percentage scale (as stated)"},
+    "unscaled_gpa_cgpa": {"pattern": "(?:GPA|CGPA)\\s*[:=]?\\s*(\\d+(?:\\.\\d{1,2})?)", "description": "unclassified"},
+    "uk_honours": {"pattern": "\\b(First Class(?: with Honours)?|Upper Second Class|2:1|2:2)\\b", "description": "UK Honours classification (as stated)"}
+  },
+  "honors_terms": [
+    "Summa Cum Laude", "Magna Cum Laude", "Cum Laude",
+    "First Class with Honours", "First Class", "Distinction", "Dean's List", "Honors", "Honours"
+  ]
+}

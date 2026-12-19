@@ -1,0 +1,33 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-19T19:48:37.767370+00:00",
+  "taxonomy_version": "1.0.0",
+  "dataset_sha256_prefix": "2e5c64f546e11906",
+  "validation_warnings": [],
+  "metrics": {
+    "eval_accuracy": 0.6875,
+    "eval_macro_f1": 0.6033,
+    "train_samples": 218,
+    "eval_samples": 32
+  },
+  "training_config": {
+    "model_version": "1.0.0",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 5000,
+      "sublinear_tf": true
+    },
+    "svd_components": 32,
+    "classifier": {
+      "C": 1.5,
+      "max_iter": 600,
+      "class_weight": "balanced"
+    },
+    "anchor_repeat": 6
+  }
+}

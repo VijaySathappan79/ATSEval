@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "overall_weights": {
+    "structure": 0.25,
+    "keyword_richness": 0.30,
+    "impact": 0.25,
+    "readability_and_ocr": 0.20
+  },
+  "structure_weights": {
+    "core_sections": ["summary", "experience", "projects", "skills", "education"],
+    "core_sections_max_points": 60.0,
+    "certifications_bonus": 5.0,
+    "contact_fields": ["email", "phone", "linkedin", "github"],
+    "contact_points_per_field": 5.0,
+    "timeline_present_points": 15.0,
+    "timeline_missing_points": 0.0,
+    "timeline_format_penalty": 4.0
+  },
+  "keyword_weights": {
+    "high_value_categories": ["hard_skill", "tool_framework", "certification"],
+    "high_value_multiplier": 1.25,
+    "soft_skill_multiplier": 0.55,
+    "domain_concept_multiplier": 0.75,
+    "role_core_multiplier": 1.3,
+    "cross_validated_multiplier": 1.35,
+    "applied_only_multiplier": 1.15,
+    "diminishing_returns_max_freq": 4,
+    "diminishing_returns_step": 0.25,
+    "target_raw_points": 34.0,
+    "stuffing_threshold": 8,
+    "stuffing_penalty_per_term": 5.0,
+    "stuffing_penalty_cap": 15.0
+  },
+  "impact_weights": {
+    "points_per_quantified_bullet": 12.5,
+    "quantified_bullets_cap": 50.0,
+    "points_per_strong_verb": 5.0,
+    "strong_verbs_cap": 35.0,
+    "optimal_bullet_words_min": 10.0,
+    "optimal_bullet_words_max": 32.0,
+    "optimal_clarity_points": 15.0,
+    "fallback_clarity_points": 8.0,
+    "penalty_per_weak_phrase": 6.0,
+    "weak_phrase_penalty_cap": 20.0,
+    "long_bullet_words_threshold": 40,
+    "short_bullet_words_threshold": 6
+  },
+  "readability_weights": {
+    "penalty_per_ocr_issue": 9.0,
+    "ocr_penalty_cap": 45.0,
+    "min_word_count": 120,
+    "short_resume_penalty": 18.0,
+    "max_word_count": 1200,
+    "long_resume_penalty": 12.0
+  }
+}

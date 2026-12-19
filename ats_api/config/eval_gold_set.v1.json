@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "provenance": {
+    "label_type": "curated_deidentified_synthetic_gold",
+    "license": "MIT",
+    "created_at": "2026-12-18",
+    "note": "Held-out synthetic engineering fixtures spanning role families, unfamiliar titles, German locale, OCR splits, and sparse/fluff resumes. Kept separate from training data."
+  },
+  "acceptance_thresholds": {
+    "rag_recall_at_3_min": 0.80,
+    "gold_role_accuracy_min": 0.70,
+    "ledger_reconciliation_min": 1.0
+  },
+  "cases": [
+    {
+      "id": "gold_backend_01",
+      "category": "backend",
+      "expected_role": "Backend Software Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "dev@example.com | +1-555-101-0001\nSUMMARY\nBackend Software Engineer designing scalable APIs.\nEXPERIENCE\nBackend Engineer, Acme (Jan 2022 - Present)\n• Built Python FastAPI REST API microservices and PostgreSQL databases with Docker on AWS, cutting latency by 35%.\nSKILLS\nPython, FastAPI, PostgreSQL, Docker, AWS, REST API\nEDUCATION\nB.Tech in Computer Science (2017 - 2021)"
+    },
+    {
+      "id": "gold_frontend_01",
+      "category": "frontend",
+      "expected_role": "Frontend Developer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "ui@example.com | +1-555-101-0002\nSUMMARY\nFrontend Developer crafting accessible web interfaces.\nEXPERIENCE\nFrontend Developer, WebCo (Mar 2022 - Present)\n• Built React TypeScript Next.js applications with Tailwind CSS and Redux, improving Lighthouse performance by 25%.\nSKILLS\nReact, TypeScript, Next.js, Tailwind CSS, Redux\nEDUCATION\nB.Sc in Computer Science (2018 - 2022)"
+    },
+    {
+      "id": "gold_ml_01",
+      "category": "ai_ml",
+      "expected_role": "Data Scientist / ML Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "ml@example.com | +1-555-101-0003\nSUMMARY\nData Scientist and ML Engineer building NLP systems.\nEXPERIENCE\nML Engineer, DataCo (Feb 2022 - Present)\n• Trained PyTorch TensorFlow Scikit-learn NLP Deep Learning models achieving 0.92 F1 across 40,000+ tickets.\nSKILLS\nPython, PyTorch, TensorFlow, Scikit-learn, NLP, Deep Learning\nEDUCATION\nM.Sc in Data Science (2019 - 2021)"
+    },
+    {
+      "id": "gold_devops_01",
+      "category": "devops_cloud",
+      "expected_role": "DevOps / Cloud Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "ops@example.com | +1-555-101-0004\nSUMMARY\nDevOps Cloud Engineer automating resilient infrastructure.\nEXPERIENCE\nDevOps Engineer, InfraCo (Jan 2021 - Present)\n• Managed AWS Kubernetes Docker Terraform Ansible CI/CD and Linux pipelines, cutting deploy time by 50%.\nSKILLS\nAWS, Kubernetes, Docker, Terraform, Ansible, CI/CD, Linux\nEDUCATION\nB.Tech in Computer Science (2016 - 2020)"
+    },
+    {
+      "id": "gold_security_01",
+      "category": "security",
+      "expected_role": "Security Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "sec@example.com | +1-555-101-0005\nSUMMARY\nSecurity Engineer focused on application and network defense.\nEXPERIENCE\nSecurity Engineer, GuardCo (Jan 2022 - Present)\n• Conducted Penetration Testing Network Security Cybersecurity OAuth JWT audits, remediating 18 critical findings.\nSKILLS\nCybersecurity, Penetration Testing, Network Security, OAuth, JWT\nEDUCATION\nB.Sc in Cybersecurity (2017 - 2021)"
+    },
+    {
+      "id": "gold_qa_01",
+      "category": "qa_sdet",
+      "expected_role": "QA / Automation Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "qa@example.com | +1-555-101-0006\nSUMMARY\nQA Automation Engineer ensuring release reliability.\nEXPERIENCE\nSDET, TestCo (Jan 2022 - Present)\n• Built Selenium Cypress Playwright PyTest and REST API Test Automation suites, raising coverage to 92%.\nSKILLS\nSelenium, Cypress, Playwright, PyTest, Test Automation, REST API\nEDUCATION\nB.Tech in Computer Science (2017 - 2021)"
+    },
+    {
+      "id": "gold_mobile_01",
+      "category": "mobile",
+      "expected_role": "Mobile Developer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "mob@example.com | +1-555-101-0007\nSUMMARY\nMobile Developer building cross-platform iOS and Android apps.\nEXPERIENCE\nMobile Engineer, AppCo (Jan 2022 - Present)\n• Built Swift Kotlin React Native Flutter apps with Xcode and REST API for 50k+ daily users.\nSKILLS\nSwift, Kotlin, React Native, Flutter, Xcode, REST API\nEDUCATION\nB.Tech in Computer Science (2017 - 2021)"
+    },
+    {
+      "id": "gold_de_01",
+      "category": "multilingual_de",
+      "expected_role": "Backend Software Engineer",
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "lukas@example.de | +49 170 1234567 | München, Deutschland\nZUSAMMENFASSUNG\nBackend Software Engineer mit Fokus auf Python und APIs.\nBERUFSERFAHRUNG\nBackend-Entwickler, TechGmbH (März 2022 - Heute)\n• Entwickelte Python FastAPI REST API Microservices und PostgreSQL Systeme mit Docker.\nFÄHIGKEITEN\nPython, FastAPI, PostgreSQL, Docker, Linux\nAUSBILDUNG\nMaster of Science in Informatik (2018 - 2021)"
+    },
+    {
+      "id": "gold_unknown_role_01",
+      "category": "unfamiliar_title",
+      "supplied_target_role": "Quantum Robotics Engineer",
+      "expected_role": null,
+      "expected_sections": ["summary", "experience", "skills", "education"],
+      "resume_text": "robo@example.com | +1-555-101-0008\nSUMMARY\nRobotics engineer building autonomous perception pipelines.\nEXPERIENCE\nPerception Engineer, RoboLab (Jan 2022 - Present)\n• Implemented ROS2 LiDAR fusion nodes in C++ and Python, reducing latency by 28% across 4 vehicles.\nSKILLS\nC++, Python, Linux, Docker\nEDUCATION\nM.Sc in Robotics (2019 - 2021)"
+    }
+  ]
+}

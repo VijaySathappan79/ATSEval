@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "scoring": {
+    "interests_backed_max": 4.0,
+    "skills_used_max": 3.5,
+    "work_fits_max": 2.5,
+    "core_skill_weight": 2.0,
+    "standard_skill_weight": 1.0,
+    "excluded_general_tools": ["Git", "GitHub", "GitLab", "VS Code", "Jira", "Confluence", "Postman"]
+  },
+  "implied_skills": {
+    "Spring Boot": ["Java"],
+    "Spring": ["Java"],
+    "FastAPI": ["Python"],
+    "Django": ["Python"],
+    "Flask": ["Python"],
+    "PyTorch": ["Python"],
+    "TensorFlow": ["Python"],
+    "Scikit-learn": ["Python"],
+    "Pandas": ["Python"],
+    "React": ["JavaScript"],
+    "Next.js": ["JavaScript", "React"],
+    "Angular": ["JavaScript", "TypeScript"],
+    "Vue.js": ["JavaScript"],
+    "PostgreSQL": ["SQL"],
+    "MySQL": ["SQL"],
+    "PyTest": ["Python", "Unit Testing"],
+    "JUnit": ["Java", "Unit Testing"]
+  },
+  "plural_variants": {
+    "unit tests": "unit testing",
+    "unit test": "unit testing",
+    "integration tests": "integration testing",
+    "microservices": "microservice",
+    "apis": "api",
+    "rest apis": "rest api",
+    "databases": "database",
+    "pipelines": "pipeline",
+    "retries": "retry"
+  },
+  "stack_expansions": {
+    "MERN Stack": {
+      "aliases": ["MERN"],
+      "direct_components": ["MongoDB", "Express", "React", "Node.js"],
+      "inferred_components": ["JavaScript"]
+    },
+    "MEAN Stack": {
+      "aliases": ["MEAN"],
+      "direct_components": ["MongoDB", "Express", "Angular", "Node.js"],
+      "inferred_components": ["TypeScript", "JavaScript"]
+    }
+  },
+  "core_skills": [
+    "Python", "Java", "Go", "Rust", "C++", "C#", "JavaScript", "TypeScript", "SQL",
+    "FastAPI", "Django", "Flask", "Spring Boot", "React", "Next.js", "Angular", "Node.js",
+    "PostgreSQL", "MySQL", "MongoDB", "Redis", "Docker", "Kubernetes", "AWS", "Azure", "GCP",
+    "PyTorch", "TensorFlow", "Scikit-learn", "Spark", "REST API", "Microservices"
+  ],
+  "areas_of_interest": {
+    "Backend Engineering": {
+      "header_aliases": ["backend reliability", "backend", "backend engineering", "backend development", "server-side", "apis", "distributed systems", "microservices", "reliability"],
+      "discipline_skills": ["FastAPI", "Django", "Flask", "Spring Boot", "Node.js", "PostgreSQL", "MySQL", "Redis", "REST API", "Microservices", "gRPC"],
+      "related_skills": ["Python", "Java", "Go", "Node.js", "FastAPI", "Django", "Flask", "Spring Boot", "PostgreSQL", "MySQL", "Redis", "REST API", "Microservices", "gRPC", "SQL"],
+      "related_tasks": ["api", "endpoint", "microservice", "database", "latency", "throughput", "caching", "server", "backend", "schema", "query", "retry", "retries", "retry-handling", "failure", "failover", "idempotent", "timeout", "resilience", "uptime"]
+    },
+    "Machine Learning & AI": {
+      "header_aliases": ["machine learning", "artificial intelligence", "ai", "ml", "deep learning", "nlp", "data science", "computer vision", "rag"],
+      "discipline_skills": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Hugging Face", "LangChain", "spaCy"],
+      "related_skills": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy", "Hugging Face", "LangChain", "spaCy"],
+      "related_tasks": ["model", "training", "inference", "classification", "f1", "accuracy", "retrieval", "embedding", "dataset", "neural", "prediction"]
+    },
+    "Frontend Development": {
+      "header_aliases": ["frontend", "front-end", "frontend development", "ui engineering", "web ui", "web development", "full-stack", "full stack", "react"],
+      "related_skills": ["JavaScript", "TypeScript", "React", "Next.js", "Angular", "Vue.js", "HTML", "CSS", "Tailwind CSS", "Redux", "GraphQL"],
+      "related_tasks": ["ui", "component", "responsive", "browser", "frontend", "dom", "accessibility", "state management", "rendering"]
+    },
+    "Cloud & DevOps": {
+      "header_aliases": ["devops", "cloud", "cloud engineering", "sre", "infrastructure", "ci/cd", "kubernetes"],
+      "related_skills": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "GitHub Actions", "CI/CD", "Linux", "Nginx"],
+      "related_tasks": ["deploy", "pipeline", "container", "cluster", "terraform", "monitoring", "uptime", "infrastructure", "automation", "ci/cd"]
+    },
+    "Data Engineering": {
+      "header_aliases": ["data engineering", "etl", "data pipelines", "analytics", "databases", "big data"],
+      "related_skills": ["SQL", "Python", "ETL", "Data Modeling", "PostgreSQL", "Snowflake", "Spark", "PySpark", "Airflow", "dbt", "Apache Kafka", "Hadoop"],
+      "related_tasks": ["pipeline", "etl", "warehouse", "ingestion", "streaming", "batch", "analytics", "schema", "data"]
+    },
+    "Cybersecurity": {
+      "header_aliases": ["cybersecurity", "security", "appsec", "infosec", "network security", "penetration testing"],
+      "related_skills": ["Cybersecurity", "Penetration Testing", "Network Security", "OAuth", "JWT", "Linux", "Python", "CISSP", "CompTIA Security+"],
+      "related_tasks": ["vulnerability", "authentication", "authorization", "encryption", "audit", "threat", "security", "owasp"]
+    },
+    "QA & Test Automation": {
+      "header_aliases": ["qa", "quality assurance", "test automation", "testing", "sdet"],
+      "related_skills": ["Test Automation", "Unit Testing", "Integration Testing", "Performance Testing", "Selenium", "Cypress", "Playwright", "PyTest", "JUnit"],
+      "related_tasks": ["test", "regression", "coverage", "qa", "assertion", "e2e", "automation", "bug"]
+    },
+    "Systems Engineering": {
+      "header_aliases": ["systems engineering", "systems programming", "low-level systems", "embedded systems"],
+      "related_skills": ["C", "C++", "Rust", "Go", "Linux", "Distributed Systems", "gRPC"],
+      "related_tasks": ["kernel", "memory", "concurrency", "multithreading", "socket", "compiler", "low-latency"]
+    }
+  }
+}

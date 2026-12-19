@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "resume_detection": {
+    "min_words": 30,
+    "continue_signals": 3,
+    "warn_signals": 2,
+    "min_headings": 2,
+    "min_skills": 2,
+    "jd_rejection_phrases": [
+      "we are looking for",
+      "apply now",
+      "submit your application",
+      "equal opportunity employer",
+      "you will be responsible for",
+      "what you will bring",
+      "preferred qualifications:",
+      "minimum qualifications:"
+    ]
+  },
+  "structure_rating": {
+    "sections": {
+      "education": 10.0,
+      "skills": 10.0,
+      "experience_or_projects": 15.0,
+      "summary": 5.0
+    },
+    "contact": {
+      "email": 6.0,
+      "phone": 5.0,
+      "linkedin_or_github": 4.0
+    },
+    "organisation": {
+      "clear_headings": 8.0,
+      "content_and_dates_under_correct_heading": 7.0
+    },
+    "length": {
+      "ideal_min": 300,
+      "ideal_max": 700,
+      "ideal_points": 15.0,
+      "acceptable_ranges": [[200, 299], [701, 900]],
+      "acceptable_points": 8.0,
+      "other_points": 0.0
+    },
+    "consistency": {
+      "bullet_length_weight": 8.0,
+      "bullet_min_words": 10,
+      "bullet_max_words": 32,
+      "dated_entries_weight": 7.0
+    },
+    "rating_bands": [
+      [85.0, "Excellent"],
+      [70.0, "Good"],
+      [50.0, "Fair"],
+      [0.0, "Poor"]
+    ]
+  }
+}

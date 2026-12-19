@@ -1,0 +1,19 @@
+{
+  "kb_version": "KB-v1.0",
+  "indexed_at_utc": "2026-12-19T19:47:43.850225+00:00",
+  "kb_sha256_prefix": "7ae9ed3226f7d2d9",
+  "chunk_count": 22,
+  "chunk_size": 350,
+  "overlap": 50,
+  "ingestion_audit": {
+    "accepted_chunks": 22,
+    "rejected_count": 0,
+    "duplicate_count": 0,
+    "rejected_reasons": []
+  },
+  "retrieval_metrics": {
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "eval_queries": 4
+  }
+}

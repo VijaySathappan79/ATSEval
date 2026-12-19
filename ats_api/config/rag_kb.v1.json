@@ -1,0 +1,167 @@
+{
+  "version": "KB-v1.0",
+  "provenance": {
+    "source": "Curated ATSEval engineering benchmarks and writing guidance",
+    "license": "MIT",
+    "retrieved_at": "2026-12-18",
+    "language": "en"
+  },
+  "role_benchmarks": {
+    "Backend Software Engineer": {
+      "source_id": "KB-v1.0/role-backend",
+      "title": "Backend Software Engineer Benchmark",
+      "core_skills": ["Python", "Java", "SQL", "REST API", "PostgreSQL", "Docker", "Git", "Linux"],
+      "bonus_skills": ["Kubernetes", "AWS", "Microservices", "Redis", "FastAPI", "System Design", "CI/CD"],
+      "guidance": "Highlight API latency reductions (ms/%), throughput (RPS), uptime SLAs, and database speedups."
+    },
+    "Frontend Developer": {
+      "source_id": "KB-v1.0/role-frontend",
+      "title": "Frontend Developer Benchmark",
+      "core_skills": ["JavaScript", "TypeScript", "React", "HTML", "CSS", "Git", "REST API"],
+      "bonus_skills": ["Next.js", "Tailwind CSS", "Redux", "GraphQL", "Cypress", "CI/CD"],
+      "guidance": "Quantify Core Web Vitals/Lighthouse gains, bundle size reductions, and user engagement lift."
+    },
+    "Full-Stack Engineer": {
+      "source_id": "KB-v1.0/role-fullstack",
+      "title": "Full-Stack Engineer Benchmark",
+      "core_skills": ["JavaScript", "TypeScript", "React", "Node.js", "Python", "SQL", "REST API", "Git"],
+      "bonus_skills": ["PostgreSQL", "Docker", "AWS", "Next.js", "CI/CD", "MongoDB", "GraphQL"],
+      "guidance": "Show end-to-end feature delivery metrics, user growth, and API latency improvements."
+    },
+    "Data Scientist / ML Engineer": {
+      "source_id": "KB-v1.0/role-ml",
+      "title": "Data Scientist / ML Engineer Benchmark",
+      "core_skills": ["Python", "Machine Learning", "SQL", "Pandas", "NumPy", "Scikit-learn", "Deep Learning"],
+      "bonus_skills": ["PyTorch", "TensorFlow", "NLP", "Docker", "Spark", "MLOps", "AWS"],
+      "guidance": "Include model accuracy/F1/AUC gains, inference latency reductions, dataset scale, and ROI."
+    },
+    "Data / SQL Engineer": {
+      "source_id": "KB-v1.0/role-data",
+      "title": "Data / SQL Engineer Benchmark",
+      "core_skills": ["SQL", "Python", "ETL", "Data Modeling", "PostgreSQL", "Data Analysis"],
+      "bonus_skills": ["Spark", "Airflow", "Snowflake", "AWS", "dbt", "Tableau", "Power BI"],
+      "guidance": "Quantify pipeline runtime reductions, data volume processed (GB/TB/rows), and query cost savings."
+    },
+    "DevOps / Cloud Engineer": {
+      "source_id": "KB-v1.0/role-devops",
+      "title": "DevOps / Cloud Engineer Benchmark",
+      "core_skills": ["Linux", "Docker", "Kubernetes", "CI/CD", "AWS", "Git", "Terraform"],
+      "bonus_skills": ["Python", "Ansible", "GitHub Actions", "Jenkins", "Azure", "GCP"],
+      "guidance": "Quantify deployment frequency, MTTR reductions, infrastructure cost savings (%), and uptime."
+    },
+    "QA / Automation Engineer": {
+      "source_id": "KB-v1.0/role-qa",
+      "title": "QA / Automation Engineer Benchmark",
+      "core_skills": ["Test Automation", "Selenium", "Python", "Java", "SQL", "REST API", "Git"],
+      "bonus_skills": ["Cypress", "Playwright", "PyTest", "CI/CD", "Postman", "Performance Testing"],
+      "guidance": "Quantify test coverage (%), regression cycle time saved, and critical bugs caught pre-release."
+    },
+    "Security Engineer": {
+      "source_id": "KB-v1.0/role-security",
+      "title": "Security Engineer Benchmark",
+      "core_skills": ["Cybersecurity", "Network Security", "Penetration Testing", "OAuth", "JWT", "Linux", "Python"],
+      "bonus_skills": ["CISSP", "CompTIA Security+", "AWS", "Docker", "Kubernetes", "CI/CD"],
+      "guidance": "Quantify vulnerabilities remediated, MTTR reductions, compliance audits passed, and incident prevention."
+    },
+    "Systems Engineer": {
+      "source_id": "KB-v1.0/role-systems",
+      "title": "Systems Engineer Benchmark",
+      "core_skills": ["C++", "C", "Rust", "Linux", "Distributed Systems", "Git", "Networking"],
+      "bonus_skills": ["Go", "gRPC", "Docker", "Kubernetes", "Performance Testing", "Python"],
+      "guidance": "Quantify throughput gains, tail-latency reductions, memory/CPU savings, and system reliability."
+    },
+    "Mobile Developer": {
+      "source_id": "KB-v1.0/role-mobile",
+      "title": "Mobile Developer Benchmark",
+      "core_skills": ["Swift", "Kotlin", "React Native", "Flutter", "REST API", "Git"],
+      "bonus_skills": ["TypeScript", "Xcode", "CI/CD", "GraphQL", "Firebase"],
+      "guidance": "Quantify app crash-free rate (%), startup time improvements, and active mobile users."
+    },
+    "Solutions Architect / Cloud Architect": {
+      "source_id": "KB-v1.0/role-architect",
+      "title": "Solutions / Cloud Architect Benchmark",
+      "core_skills": ["System Design", "AWS", "Azure", "GCP", "Microservices", "Docker", "Kubernetes"],
+      "bonus_skills": ["Terraform", "Network Security", "CI/CD", "PostgreSQL"],
+      "guidance": "Quantify cloud cost savings, multi-region availability SLAs, and migration scale."
+    },
+    "Technical Product Manager": {
+      "source_id": "KB-v1.0/role-tpm",
+      "title": "Technical Product Manager Benchmark",
+      "core_skills": ["Product Management", "Agile", "Scrum", "SQL", "Communication", "Stakeholder Management"],
+      "bonus_skills": ["Jira", "Data Analysis", "REST API", "Figma"],
+      "guidance": "Quantify user adoption, conversion lift (%), ARR/retention impact, and roadmap delivery."
+    },
+    "IT Support / Systems Administrator": {
+      "source_id": "KB-v1.0/role-sysadmin",
+      "title": "IT Support / Systems Administrator Benchmark",
+      "core_skills": ["Linux", "Windows Server", "Active Directory", "ITIL", "Communication"],
+      "bonus_skills": ["Python", "AWS", "Network Security", "PowerShell"],
+      "guidance": "Quantify ticket resolution SLA (%), MTTR reductions, and endpoints/servers administered."
+    },
+    "Enterprise Applications Consultant / Administrator": {
+      "source_id": "KB-v1.0/role-enterprise-apps",
+      "title": "Enterprise Applications Consultant / Administrator Benchmark",
+      "core_skills": ["SAP", "Salesforce", "ServiceNow", "SQL", "Agile", "Stakeholder Management"],
+      "bonus_skills": ["PeopleSoft", "Jira", "REST API", "ITIL"],
+      "guidance": "Quantify business process cycle-time reductions, user adoption, and workflows automated."
+    },
+    "Project / Program Manager": {
+      "source_id": "KB-v1.0/role-pm",
+      "title": "Project / Program Manager Benchmark",
+      "core_skills": ["Project Management", "Agile", "Scrum", "Stakeholder Management", "Leadership", "Communication"],
+      "bonus_skills": ["Kanban", "PMP", "CSM", "Jira", "Data Analysis"],
+      "guidance": "Quantify team size led, budget managed, on-time delivery rate (%), and cycle-time improvements."
+    }
+  },
+  "playbook_docs": [
+    {
+      "source_id": "KB-v1.0/impact-quantification",
+      "category": "impact",
+      "title": "Quantified Achievements & Metrics",
+      "role": "general",
+      "text": "Quantify bullet outcomes with percentages, latency/time saved, revenue/cost impact, or user scale."
+    },
+    {
+      "source_id": "KB-v1.0/action-verbs",
+      "category": "impact",
+      "title": "Strong Ownership Action Verbs",
+      "role": "general",
+      "text": "Replace weak phrases ('worked on', 'responsible for', 'helped') with ownership verbs ('architected', 'engineered', 'optimized', 'deployed')."
+    },
+    {
+      "source_id": "KB-v1.0/keyword-cross-validation",
+      "category": "keywords",
+      "title": "Cross-Validated Skill Placement",
+      "role": "general",
+      "text": "Demonstrate core technical skills inside Experience or Projects bullets rather than only listing them in a Skills block."
+    },
+    {
+      "source_id": "KB-v1.0/section-structure",
+      "category": "structure",
+      "title": "Standard ATS Section Headings",
+      "role": "general",
+      "text": "Use standard section headings (Summary, Experience, Projects, Skills, Education, Certifications) for reliable ATS parsing."
+    },
+    {
+      "source_id": "KB-v1.0/contact-completeness",
+      "category": "structure",
+      "title": "Contact & Profile Links",
+      "role": "general",
+      "text": "Include email, phone number, LinkedIn, and GitHub/portfolio URLs in the resume header."
+    },
+    {
+      "source_id": "KB-v1.0/ocr-hygiene",
+      "category": "ocr_hygiene",
+      "title": "OCR & Layout Cleanliness",
+      "role": "general",
+      "text": "Resolve broken hyphenated wraps, stray symbols, fused words, and multi-column extraction gaps before ATS submission."
+    },
+    {
+      "source_id": "KB-v1.0/bullet-clarity",
+      "category": "impact",
+      "title": "Bullet Clarity & Length",
+      "role": "general",
+      "text": "Keep bullets scannable (12-30 words); split long wall-of-text blocks and expand vague one-liners."
+    }
+  ]
+}

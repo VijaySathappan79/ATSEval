@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "skills_by_category": {
+    "hard_skill": [
+      "Python", "Java", "JavaScript", "TypeScript", "C++", "C#", "C", "Go", "Rust", "Ruby", "PHP",
+      "Kotlin", "Swift", "Scala", "R", "SQL", "NoSQL", "HTML", "CSS", "Sass", "GraphQL",
+      "REST API", "REST", "gRPC", "Microservices", "System Design", "Data Structures", "Algorithms",
+      "Object-Oriented Programming", "Machine Learning", "Deep Learning", "NLP", "Computer Vision",
+      "Data Analysis", "Data Engineering", "ETL", "Data Modeling", "Statistical Modeling",
+      "Cybersecurity", "Penetration Testing", "Network Security", "OAuth", "JWT", "Unit Testing",
+      "Integration Testing", "Test Automation", "Performance Testing", "Distributed Systems"
+    ],
+    "tool_framework": [
+      "FastAPI", "Django", "Flask", "Spring Boot", "Spring", "Node.js", "Express", "NestJS",
+      "React", "Next.js", "Angular", "Vue.js", "Tailwind CSS", "Redux", ".NET", "ASP.NET",
+      "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Oracle", "SQLite", "Snowflake",
+      "Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "GitHub Actions", "CI/CD",
+      "AWS", "Azure", "GCP", "Linux", "Git", "GitHub", "GitLab", "Nginx", "Apache Kafka", "RabbitMQ",
+      "Spark", "PySpark", "Hadoop", "Airflow", "dbt", "Pandas", "NumPy", "Scikit-learn",
+      "TensorFlow", "PyTorch", "Keras", "Hugging Face", "LangChain", "OpenAI", "spaCy",
+      "Tableau", "Power BI", "Excel", "Selenium", "Cypress", "Playwright", "JUnit", "PyTest",
+      "Postman", "Jira", "Confluence", "Figma", "SAP", "PeopleSoft", "Salesforce", "ServiceNow",
+      "React Native", "Flutter", "Xcode", "Active Directory", "Windows Server",
+      "MERN Stack", "MEAN Stack"
+    ],
+    "certification": [
+      "AWS Certified Solutions Architect", "AWS Certified Developer", "AWS Certified Cloud Practitioner",
+      "Azure Fundamentals", "Azure Administrator", "Google Cloud Professional",
+      "CKA", "CKAD", "PMP", "PRINCE2", "CSM", "Certified Scrum Master", "CISSP", "CEH",
+      "CompTIA Security+", "CompTIA Network+", "ITIL", "Oracle Certified", "ISTQB"
+    ],
+    "soft_skill": [
+      "Communication", "Leadership", "Teamwork", "Collaboration", "Problem Solving",
+      "Critical Thinking", "Stakeholder Management", "Mentoring", "Time Management",
+      "Adaptability", "Conflict Resolution", "Presentation"
+    ],
+    "methodology": [
+      "Agile", "Scrum", "Kanban", "TDD", "BDD", "DevOps", "MLOps", "SDLC", "Waterfall",
+      "Lean", "Six Sigma", "Design Thinking", "Clean Architecture", "Domain-Driven Design"
+    ]
+  },
+  "aliases": {
+    "javascript": ["js"],
+    "typescript": ["ts"],
+    "kubernetes": ["k8s"],
+    "postgresql": ["postgres"],
+    "rest api": ["restful api", "restful apis", "rest apis"],
+    "node.js": ["nodejs"],
+    "vue.js": ["vuejs", "vue"],
+    "next.js": ["nextjs"],
+    "scikit-learn": ["sklearn"],
+    "machine learning": ["ml"],
+    "deep learning": ["dl"],
+    "natural language processing": ["nlp"],
+    "ci/cd": ["cicd", "ci cd"],
+    "c#": ["csharp"],
+    "c++": ["cpp"],
+    "mern stack": ["mern"],
+    "mean stack": ["mean"]
+  },
+  "role_anchors": {
+    "Backend Software Engineer": "Backend Software Engineer Python Java Go Node.js FastAPI Django Spring Boot REST API Microservices PostgreSQL MySQL Redis Docker Kubernetes AWS System Design Distributed Systems SQL Git CI/CD Unit Testing latency throughput APIs",
+    "Frontend Developer": "Frontend Developer React TypeScript JavaScript Next.js Angular Vue.js HTML CSS Tailwind CSS Redux GraphQL REST UI UX Accessibility Responsive Design Webpack Vite Jest Cypress",
+    "Full-Stack Engineer": "Full-Stack Engineer React TypeScript JavaScript Node.js Python FastAPI Next.js PostgreSQL MongoDB Docker AWS REST API GraphQL CI/CD Git End-to-end web application",
+    "Data Scientist / ML Engineer": "Data Scientist Machine Learning Engineer Python PyTorch TensorFlow Scikit-learn Pandas NumPy NLP Deep Learning Computer Vision Hugging Face LangChain RAG SQL Spark MLOps Feature Engineering Model Training Evaluation",
+    "Data / SQL Engineer": "Data Engineer SQL DBA Database PostgreSQL Oracle MySQL Snowflake ETL Airflow dbt Spark PySpark Data Modeling Data Warehouse Tableau Power BI BI Reporting",
+    "DevOps / Cloud Engineer": "DevOps Cloud Engineer SRE AWS Azure GCP Docker Kubernetes Terraform Ansible Jenkins GitHub Actions CI/CD Linux Nginx Monitoring Prometheus Grafana Infrastructure as Code",
+    "QA / Automation Engineer": "QA Automation Engineer Test Automation Selenium Cypress Playwright PyTest JUnit Postman API Testing Regression Testing Performance Testing CI/CD Jira ISTQB",
+    "Security Engineer": "Security Engineer Cybersecurity Penetration Testing Network Security OAuth JWT Threat Modeling Vulnerability Assessment SIEM SOC CISSP CompTIA Security+ AppSec IAM",
+    "Systems Engineer": "Systems Engineer Distributed Systems C C++ Rust Go Linux Kernel Networking Concurrency Multithreading Performance Profiling gRPC Embedded Systems",
+    "Mobile Developer": "Mobile Developer iOS Android Swift Kotlin React Native Flutter Xcode REST API Git UI UX Mobile App Performance",
+    "Solutions Architect / Cloud Architect": "Solutions Architect Cloud Architect AWS Azure GCP System Design Microservices Multi-Region Cloud Migration Governance Security Cost Optimization",
+    "Technical Product Manager": "Technical Product Manager Product Management Product Roadmap PRDs User Stories A/B Testing Analytics SQL API Strategy Stakeholder Management",
+    "IT Support / Systems Administrator": "IT Support Systems Administrator Active Directory Windows Server Linux DNS DHCP TCP/IP Troubleshooting Help Desk Service Desk ITIL",
+    "Enterprise Applications Consultant / Administrator": "Enterprise Applications Consultant Administrator SAP Salesforce ServiceNow PeopleSoft CRM ERP ITSM Apex ABAP Workflow Configuration",
+    "Project / Program Manager": "Project Manager Program Manager Technical Program Manager IT Project Manager Scrum Master Agile Scrum Kanban Jira Stakeholder Management Roadmap Delivery PMP CSM"
+  },
+  "section_vocabularies": {
+    "summary": {
+      "header_terms": ["professional summary", "summary", "objective", "profile", "about me"],
+      "inline_terms": ["summary", "professional summary", "objective", "profile"]
+    },
+    "experience": {
+      "header_terms": ["work experience", "professional experience", "experience", "employment history", "work history"],
+      "inline_terms": ["experience", "employment", "work history", "professional experience"]
+    },
+    "projects": {
+      "header_terms": ["projects", "selected projects", "personal projects", "academic projects", "key projects"],
+      "inline_terms": ["projects", "selected projects", "personal projects"]
+    },
+    "skills": {
+      "header_terms": ["skills", "technical skills", "core competencies", "technologies", "tech stack"],
+      "inline_terms": ["skills", "technical skills", "core competencies", "technologies"]
+    },
+    "education": {
+      "header_terms": ["education", "academic background", "qualifications", "academics"],
+      "inline_terms": ["education", "academic background", "qualifications"]
+    },
+    "certifications": {
+      "header_terms": ["certifications", "certificates", "licenses & certifications", "licenses and certifications", "awards & certifications"],
+      "inline_terms": ["certifications", "certificates", "licenses"]
+    },
+    "interests": {
+      "header_terms": ["interests", "areas of interest", "technical interests", "career interests", "research interests"],
+      "inline_terms": ["areas of interest", "interests"]
+    }
+  },
+  "action_verbs": {
+    "strong": [
+      "architected", "engineered", "built", "designed", "developed", "deployed", "delivered",
+      "implemented", "optimized", "automated", "launched", "reduced", "increased", "improved",
+      "accelerated", "spearheaded", "led", "mentored", "scaled", "migrated", "integrated",
+      "streamlined", "resolved", "refactored", "orchestrated", "established", "pioneered"
+    ],
+    "weak_phrases": [
+      "responsible for", "worked on", "helped with", "helped", "assisted in", "duties included",
+      "tasked with", "involved in", "participated in", "familiar with", "exposure to"
+    ]
+  },
+  "non_skill_stop_words": [
+    "summary", "experience", "projects", "skills", "education", "certifications",
+    "present", "current", "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december", "jan", "feb",
+    "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+    "senior", "junior", "lead", "staff", "principal", "associate", "intern",
+    "built", "architected", "deployed", "worked", "responsible", "company", "university",
+    "college", "institute", "technology", "bachelor", "master", "computer", "science",
+    "linkedin", "github", "gitlab", "youtube", "whatsapp", "powerpoint", "onedrive",
+    "sharepoint", "outlook", "word", "declaration", "about", "profile"
+  ]
+}
