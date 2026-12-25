@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: atseval-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn ats_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ATS_LLM_PROVIDER
+        value: internal
+      - key: ATS_LOG_LEVEL
+        value: INFO
+      - key: ATS_REQUEST_TIMEOUT_SECONDS
+        value: "20.0"
+      - key: ATS_CORS_ORIGINS
+        value: "*"
