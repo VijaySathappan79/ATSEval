@@ -114,6 +114,22 @@ async def request_id_and_timing_middleware(request: Request, call_next):
     return response
 
 
+@app.get("/", include_in_schema=False)
+def root():
+    return {
+        "service": "ATSEval Engineering Resume Analysis API",
+        "version": API_VERSION,
+        "status": "running",
+        "endpoints": {
+            "health": "/health",
+            "analyze": "/api/v1/ats/analyze",
+            "docs": "/docs",
+            "redoc": "/redoc",
+            "openapi": "/openapi.json",
+        },
+    }
+
+
 @app.get(
     "/health",
     response_model=HealthResponse,
