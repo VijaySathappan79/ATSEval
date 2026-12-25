@@ -17,6 +17,20 @@ _WEAK_START_RE = re.compile(
 )
 
 
+def _metric_hint_for_bullet(clean_lower: str) -> str:
+    if any(k in clean_lower for k in ("ci/cd", "jenkins", "github actions", "pipeline", "deploy", "release", "build")):
+        return "<e.g. X% faster release cycle or Y min/release saved if measured>"
+    if any(k in clean_lower for k in ("test", "qa", "regression", "automation", "selenium", "cypress", "defect", "bug")):
+        return "<e.g. X% test coverage or Y% fewer escaped defects if measured>"
+    if any(k in clean_lower for k in ("api", "endpoint", "latency", "microservice", "backend", "server")):
+        return "<e.g. X% latency reduction or Y req/sec throughput if measured>"
+    if any(k in clean_lower for k in ("sql", "database", "query", "etl", "data", "warehouse")):
+        return "<e.g. X% faster query runtime or Y records processed if measured>"
+    if any(k in clean_lower for k in ("ui", "frontend", "react", "component", "page")):
+        return "<e.g. X% faster page load or Y% Lighthouse/UX gain if measured>"
+    return "<measurable outcome, e.g. latency/time/scale improvement if available>"
+
+
 def _rewrite_bullet_internally(bullet: str, strong_verbs: List[str]) -> Dict[str, Any]:
     """Rewrite weak or unquantified bullets without inventing any metrics or technologies."""
     clean = re.sub(r"^[•▪●·\-*]\s+", "", bullet).strip()
@@ -37,8 +51,9 @@ def _rewrite_bullet_internally(bullet: str, strong_verbs: List[str]) -> Dict[str
         reason_parts.append("Strengthened opening with a direct action verb")
 
     if not has_metric:
-        rewritten = f"{rewritten.rstrip('.')} — achieving <measurable outcome, e.g. latency/time/scale improvement if available>."
-        reason_parts.append("Added truthful-metric placeholder (supply only if measured)")
+        hint = _metric_hint_for_bullet(clean.lower())
+        rewritten = f"{rewritten.rstrip('.')} — achieving {hint}."
+        reason_parts.append("Added context-aware truthful-metric placeholder (supply only if measured)")
     elif not rewritten.endswith("."):
         rewritten += "."
 
@@ -106,10 +121,12 @@ def generate_ai_intelligence_insights(
             {"career_stage": career_stage, "likely_role": likely_role},
         )
     if not rag_summary:
+        role_lbl = likely_role or "engineering"
         if rag_docs:
-            rag_summary = " ".join(str(d.get("text", "")) for d in rag_docs[:2]).strip()
+            doc_snippets = " ".join(str(d.get("text", "")) for d in rag_docs[:2]).strip()
+            rag_summary = f"[{career_stage} | {role_lbl}] {doc_snippets}"
         else:
-            rag_summary = "Focus on pairing listed skills with concrete project or work outcomes."
+            rag_summary = f"[{career_stage} | {role_lbl}] Focus on pairing listed skills with concrete project or work outcomes."
 
     uncorroborated = list(consistency_data.get("uncorroborated_skills", []))[:5]
     missing_jd = [m["keyword"] for m in (job_alignment or {}).get("missing_requirements", [])[:5]]
