@@ -58,7 +58,11 @@ def test_rejects_extra_unknown_fields():
 def test_health_endpoint_reports_status_and_fallbacks():
     with TestClient(app) as client:
         response = client.get("/health")
+        head_health = client.head("/health")
+        head_root = client.head("/")
     assert response.status_code == 200
+    assert head_health.status_code == 200
+    assert head_root.status_code == 200
     body = response.json()
     assert body["status"] in {"ok", "degraded"}
     assert body["ml_classifier_ready"] is True

@@ -114,7 +114,7 @@ async def request_id_and_timing_middleware(request: Request, call_next):
     return response
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def root():
     return {
         "service": "ATSEval Engineering Resume Analysis API",
@@ -130,8 +130,9 @@ def root():
     }
 
 
-@app.get(
+@app.api_route(
     "/health",
+    methods=["GET", "HEAD"],
     response_model=HealthResponse,
     tags=["health"],
     summary="Check API, model, taxonomy, and retrieval readiness",
