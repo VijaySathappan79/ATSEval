@@ -98,6 +98,7 @@ class AnalyzeResponse(BaseModel):
     parsing_issues: List[str] = Field(default_factory=list)
     inconsistencies: List[str] = Field(default_factory=list)
     suggestions: List[Suggestion] = Field(default_factory=list)
+    ai_intelligence: Dict[str, Any] = Field(default_factory=dict)
     versions: Dict[str, str] = Field(default_factory=dict)
     sources: List[Dict[str, Any]] = Field(default_factory=list)
     limitations: List[str] = Field(default_factory=list)
@@ -113,6 +114,7 @@ class HealthResponse(BaseModel):
     rag_kb_version: str
     versions: Dict[str, str] = Field(default_factory=dict)
     llm_configured: bool
+    ai_provider: Dict[str, Any] = Field(default_factory=dict)
     model_error: Optional[str] = None
 
 

@@ -16,6 +16,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .schemas import AnalyzeRequest, AnalyzeResponse, ErrorResponse, HealthResponse
+from .services.ai_providers import get_ai_provider
 from .services.analysis import API_VERSION, analyze
 from .services.config_loader import (
     get_default_domain_taxonomy,
@@ -24,6 +25,7 @@ from .services.config_loader import (
 )
 from .services.profile import get_role_classifier
 from .services.rag import get_rag_retriever, rag_status
+from .services.semantic_engine import get_semantic_engine
 from .settings import get_settings
 
 try:
@@ -57,6 +59,8 @@ async def lifespan(app: FastAPI):
     get_default_locale_packs()
     get_role_classifier()
     get_rag_retriever()
+    get_semantic_engine()
+    get_ai_provider()
     app.state.ml_classifier_ready = True
     app.state.rag_ready = True
     logger.info("ats_api_startup_complete version=%s spacy_ready=%s", API_VERSION, app.state.nlp is not None)
@@ -139,6 +143,7 @@ def health(request: Request):
             "rag_kb_version": str(rag_info["kb_version"]),
         },
         "llm_configured": bool(rag_info["llm_configured"]),
+        "ai_provider": get_ai_provider().status(),
         "model_error": request.app.state.model_error,
     }
 

@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional
 
+from .ai_extraction import extract_structured_resume
+from .ai_providers import get_ai_provider
+from .ai_recommendations import generate_ai_intelligence_insights
 from .config_loader import (
     DomainTaxonomy,
     RAGKnowledgeBase,
@@ -39,6 +42,7 @@ from .scoring import (
     evaluate_job_description,
     segment_sections,
 )
+from .semantic_engine import get_semantic_engine
 from .text_cleaner import clean_ocr_text
 
 API_VERSION = "3.0.0"
@@ -299,6 +303,48 @@ def analyze(
         rag_retriever=retriever,
     )
 
+    # 7. AI-Native Structured Extraction, Semantic Intelligence & Personalized Guidance
+    ai_provider = get_ai_provider()
+    sem_engine = get_semantic_engine()
+    structured_extraction, extraction_meta = extract_structured_resume(
+        resume_text=resume_text,
+        flat_text=flat_text,
+        section_texts=section_texts,
+        weighted_keywords=weighted_keywords,
+        relevance_data=relevance_data,
+        education_analysis=education_analysis,
+        impact_analysis=impact_analysis,
+        extracted_entities=extracted_entities,
+        line_preserved_sections=line_preserved_sections,
+        ai_provider=ai_provider,
+    )
+    sem_role_matches = sem_engine.match_role_competencies(flat_text, top_k=3)
+    jd_sem_alignment = (
+        sem_engine.score_jd_semantic_alignment(
+            flat_text,
+            str(job_description),
+            experience_text=section_texts.get("experience", ""),
+            projects_text=section_texts.get("projects", ""),
+        )
+        if mode == "job_description"
+        else None
+    )
+    missing_kw_targets = [m["keyword"] for m in (job_alignment or {}).get("missing_requirements", [])]
+    sem_equivalences = (
+        sem_engine.detect_semantic_skill_equivalences(flat_text, missing_kw_targets)
+        if missing_kw_targets
+        else []
+    )
+    ai_guidance = generate_ai_intelligence_insights(
+        extraction=structured_extraction,
+        likely_role=likely_role,
+        estimated_years=timeline_checks.get("estimated_years_experience"),
+        job_alignment=job_alignment,
+        consistency_data=consistency_data,
+        impact_analysis=impact_analysis,
+        ai_provider=ai_provider,
+    )
+
     contact_detected = {k: v for k, v in contact.items() if v}
     contact_not_found = [k for k, v in contact.items() if not v]
 
@@ -374,6 +420,17 @@ def analyze(
         "parsing_issues": parsing_issues,
         "inconsistencies": inconsistencies,
         "suggestions": suggestions,
+        "ai_intelligence": {
+            "provider_status": ai_provider.status(),
+            "extraction_meta": extraction_meta,
+            "structured_extraction": structured_extraction.model_dump(),
+            "semantic_analysis": {
+                "role_competency_matches": sem_role_matches,
+                "jd_semantic_alignment": jd_sem_alignment,
+                "semantic_skill_equivalences": sem_equivalences,
+            },
+            "ai_guidance": ai_guidance,
+        },
         "versions": {
             "api_version": API_VERSION,
             "rubric_version": cfg.version,
