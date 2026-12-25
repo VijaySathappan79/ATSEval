@@ -58,6 +58,8 @@ def _parse_work_units(section_text: str, section_name: str) -> List[Dict[str, An
                 "bullets": [],
                 "full_text": clean_ln,
             }
+        elif _DATE_ONLY_RE.match(clean_ln) and current is not None and not is_bullet:
+            current["title"] = f"{current['title']} ({clean_ln})"
         else:
             if current is None:
                 current = {
@@ -199,16 +201,23 @@ def compute_relevance(
 
     for k_name in candidate_skill_names:
         k_norm = norm_token(k_name)
+        k_var = _normalize_variants(k_name, plural_variants)
         triggers = reverse_implied.get(k_norm, [])
         d_stack_trigs = stack_direct_triggers.get(k_norm, [])
         i_stack_trigs = stack_inferred_triggers.get(k_norm, [])
         for unit in all_units:
             u_norm_text = _normalize_variants(unit["full_text"], plural_variants)
-            if count_term(u_norm_text, k_name) > 0 or any(count_term(u_norm_text, st) > 0 for st in d_stack_trigs):
+            has_direct = (
+                count_term(unit["full_text"], k_name) > 0
+                or count_term(u_norm_text, k_var) > 0
+                or any(count_term(u_norm_text, st) > 0 for st in d_stack_trigs)
+            )
+            if has_direct:
                 direct_skills.add(k_name)
                 supp_bullets = [
                     b for b in unit["bullets"]
-                    if count_term(_normalize_variants(b, plural_variants), k_name) > 0
+                    if count_term(b, k_name) > 0
+                    or count_term(_normalize_variants(b, plural_variants), k_var) > 0
                     or any(count_term(_normalize_variants(b, plural_variants), st) > 0 for st in d_stack_trigs)
                 ]
                 skill_unit_links.setdefault(k_name, []).append({
@@ -237,7 +246,7 @@ def compute_relevance(
     # Guarantee no skill is both supported and unsupported
     tech_skills = [
         kw for kw in weighted_keywords
-        if kw["category"] in {"hard_skill", "tool_framework", "certification"}
+        if kw["category"] in {"hard_skill", "tool_framework"}
         and norm_token(str(kw["keyword"])) not in excluded_tools
     ]
     total_skill_w = 0.0

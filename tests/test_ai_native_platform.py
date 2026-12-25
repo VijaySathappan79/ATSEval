@@ -119,3 +119,39 @@ def test_external_provider_without_key_reports_explicit_fallback(monkeypatch):
     finally:
         monkeypatch.delenv("ATS_LLM_PROVIDER", raising=False)
         reset_ai_provider_cache()
+
+
+def test_gemini_provider_with_mocked_http_uses_header_auth(monkeypatch):
+    import ats_api.services.ai_providers as ap
+
+    captured_headers = []
+
+    def fake_post(url, payload, headers=None, timeout=10.0, max_retries=2):
+        captured_headers.append((url, headers or {}))
+        if "batchEmbedContents" in url:
+            return {"embeddings": [{"values": [0.1, 0.2, 0.3]} for _ in payload["requests"]]}, None
+        if "rewrite" in str(payload).lower() or "bullets" in str(payload).lower():
+            return {"candidates": [{"content": {"parts": [{"text": '{"rewrites": [{"original_bullet": "Worked on APIs", "improved_rewrite": "Engineered APIs", "rationale": "Action verb", "fabricated_facts": false}]}'}]}}]}, None
+        if "recommendations" in str(payload).lower() or "career_stage" in str(payload).lower():
+            return {"candidates": [{"content": {"parts": [{"text": '{"recommendations": [{"area": "Impact", "recommendation": "Add metrics where available."}]}'}]}}]}, None
+        return {"candidates": [{"content": {"parts": [{"text": '{"summary": "Synthesized RAG advice."}'}]}}]}, None
+
+    monkeypatch.setattr(ap, "_post_json_with_retry", fake_post)
+    gp = ap.GeminiProvider(api_key="test-key-header-only")
+    assert gp.status()["available"] is True
+
+    vecs, e_meta = gp.embed_texts(["Python backend"])
+    assert e_meta["used_external_embeddings"] is True
+    assert len(vecs) == 1
+
+    rw, rw_meta = gp.rewrite_bullets(["Worked on APIs"], role_context="Backend Engineer")
+    assert rw_meta["used_external_llm"] is True
+    assert rw[0]["improved_rewrite"] == "Engineered APIs"
+
+    recs, rec_meta = gp.generate_recommendations({"career_stage": "mid-level"})
+    assert rec_meta["used_external_llm"] is True
+    assert recs[0]["area"] == "Impact"
+
+    # Key must be passed in x-goog-api-key header, never in URL
+    assert all("test-key-header-only" not in u for u, _ in captured_headers)
+    assert all(h.get("x-goog-api-key") == "test-key-header-only" for _, h in captured_headers)

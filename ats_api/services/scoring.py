@@ -25,7 +25,7 @@ QUANTIFIED_RE = re.compile(
     r"|\b\d+(?:\.\d+)?\s*(?:F1|AUC)\b"
     r"|(?:₹|\$|€|£)\s*\d+(?:,\d{3})*(?:\.\d+)?\s*[kmbKlL]?"
     r"|\b\d+(?:,\d{3})*(?:\.\d+)?\s*[kKmMbB]\+?\s*(?:users?|clients?|requests?|reqs?|rps|rows?|records?|transactions?|customers?|downloads?|items?|queries?)?\b"
-    r"|\b(?:across\s+)?\d+\+?\s+(?:users?|clients?|projects?|repositories|repos|services?|apis?|endpoints?|microservices?|engineers?|teams?|team\s+members?|items?|tickets?|pages?|queries?|orders?|records?)\b"
+    r"|\b(?:across\s+)?\d+\+?\s+(?:users?|clients?|projects?|repositories|repos|services?|apis?|endpoints?|microservices?|engineers?|teams?|team\s+members?|items?|tickets?|pages?|queries?|orders?|records?|test\s+cases?|bugs?|defects?|scenarios?)\b"
     r")",
     re.I,
 )

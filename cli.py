@@ -203,6 +203,37 @@ def _print_report_rich(res: dict) -> None:
             )
         )
 
+    # 8. AI Intelligence & Semantic Analysis
+    ai = res.get("ai_intelligence")
+    if ai:
+        pstat = ai.get("provider_status", {})
+        sem = ai.get("semantic_analysis", {})
+        guid = ai.get("ai_guidance", {})
+        ext = ai.get("structured_extraction", {})
+        top_sem = ", ".join(
+            f"{m['role']} ({m['semantic_score']})"
+            for m in sem.get("role_competency_matches", [])[:3]
+        ) or "None"
+        from rich.markup import escape as rich_escape
+        rw_lines = [
+            f"- {rich_escape(rw['original_bullet'])}\n  -> [green]{rich_escape(rw['improved_rewrite'])}[/green]"
+            for rw in guid.get("bullet_rewrites", [])[:2]
+        ]
+        prep_lines = [f"- {p}" for p in guid.get("interview_preparation", [])[:3]]
+        console.print(
+            Panel(
+                f"[bold]AI Provider:[/bold] {pstat.get('provider')} (fallback_active={pstat.get('fallback_active')})\n"
+                f"[bold]Verified Evidence:[/bold] {len(ext.get('skills_demonstrated', []))} demonstrated skills, "
+                f"{len(ext.get('work_experience', []))} jobs, {len(ext.get('projects', []))} projects\n"
+                f"[bold]Semantic Role Matches:[/bold] {top_sem}\n"
+                f"[bold]RAG Guidance ({guid.get('career_stage', '')}):[/bold] {guid.get('rag_guidance_summary', '')}\n"
+                + ("[bold]AI Bullet Rewrites:[/bold]\n" + "\n".join(rw_lines) + "\n" if rw_lines else "")
+                + ("[bold]Interview Prep:[/bold]\n" + "\n".join(prep_lines) if prep_lines else ""),
+                title="8. AI Intelligence & Semantic Analysis",
+                expand=False,
+            )
+        )
+
 
 def main(argv: Optional[list] = None) -> int:
     parser = argparse.ArgumentParser(description="ATSEval Resume Detection & Structure Evaluation CLI")

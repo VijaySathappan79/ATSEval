@@ -37,7 +37,7 @@ def _rewrite_bullet_internally(bullet: str, strong_verbs: List[str]) -> Dict[str
         reason_parts.append("Strengthened opening with a direct action verb")
 
     if not has_metric:
-        rewritten = f"{rewritten.rstrip('.')} — achieving [measurable outcome, e.g. latency/time/scale improvement if available]."
+        rewritten = f"{rewritten.rstrip('.')} — achieving <measurable outcome, e.g. latency/time/scale improvement if available>."
         reason_parts.append("Added truthful-metric placeholder (supply only if measured)")
     elif not rewritten.endswith("."):
         rewritten += "."
@@ -115,6 +115,38 @@ def generate_ai_intelligence_insights(
     missing_jd = [m["keyword"] for m in (job_alignment or {}).get("missing_requirements", [])[:5]]
     demonstrated = [c.value for c in extraction.skills_demonstrated[:6]]
 
+    personalized_recs: List[Dict[str, Any]] = []
+    if provider.provider_name != "internal_semantic_engine":
+        ext_recs, _ = provider.generate_recommendations(
+            {
+                "likely_role": likely_role,
+                "career_stage": career_stage,
+                "demonstrated_skills": demonstrated,
+                "uncorroborated_skills": uncorroborated,
+                "missing_jd_requirements": missing_jd,
+                "rag_guidance": rag_docs[:2],
+            }
+        )
+        if ext_recs:
+            personalized_recs = ext_recs[:5]
+
+    if not personalized_recs:
+        if uncorroborated:
+            personalized_recs.append({
+                "area": "Skill Evidence",
+                "recommendation": f"Add project or experience context showing how you applied: {', '.join(uncorroborated[:4])}.",
+            })
+        if missing_jd:
+            personalized_recs.append({
+                "area": "Target JD Alignment",
+                "recommendation": f"Address missing JD requirements ({', '.join(missing_jd[:4])}) only where you have real experience.",
+            })
+        if bullet_rewrites:
+            personalized_recs.append({
+                "area": "Impact Framing",
+                "recommendation": f"Upgrade {len(bullet_rewrites)} unquantified or passive bullet(s) using ownership verbs and measurable outcomes.",
+            })
+
     interview_prep: List[str] = []
     if demonstrated:
         interview_prep.append(
@@ -133,6 +165,7 @@ def generate_ai_intelligence_insights(
         "career_stage": career_stage,
         "provider": provider.provider_name,
         "used_external_llm": bool(rewrite_meta.get("used_external_llm", False)),
+        "personalized_recommendations": personalized_recs,
         "bullet_rewrites": bullet_rewrites,
         "rag_guidance_summary": rag_summary,
         "rag_sources": [f"{d['source_id']} - {d['title']}" for d in rag_docs],

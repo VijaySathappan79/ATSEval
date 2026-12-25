@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -159,6 +161,11 @@ class LocalInternalAIProvider:
         return None, {"provider": self.provider_name, "used_external_llm": False}
 
 
+_EMBED_LOCK = threading.Lock()
+_EMBED_CACHE: Dict[str, List[float]] = {}
+_EMBED_CACHE_MAX = 512
+
+
 class _BaseHTTPLLMProvider:
     """Shared resilient JSON-LLM behavior for Ollama, Gemini, and OpenAI with explicit fallback metadata."""
 
@@ -203,10 +210,25 @@ class _BaseHTTPLLMProvider:
             return None, {"provider": self.provider_name, "used_external_llm": False, "fallback_used": True, "error": "schema_validation_failed"}
 
     def embed_texts(self, texts: List[str]) -> Tuple[Optional[List[List[float]]], Dict[str, Any]]:
+        keys = [hashlib.sha256(f"{self.provider_name}:{t}".encode("utf-8")).hexdigest() for t in texts]
+        with _EMBED_LOCK:
+            cached = [_EMBED_CACHE.get(k) for k in keys]
+        if all(v is not None for v in cached):
+            return [v for v in cached if v is not None], {
+                "provider": self.provider_name,
+                "used_external_embeddings": True,
+                "fallback_used": False,
+                "cache_hit": True,
+            }
         vecs, err = self._embed_http(texts)
         if err or not vecs:
             return None, {"provider": self.provider_name, "used_external_embeddings": False, "fallback_used": True, "error": err}
-        return vecs, {"provider": self.provider_name, "used_external_embeddings": True, "fallback_used": False}
+        with _EMBED_LOCK:
+            if len(_EMBED_CACHE) > _EMBED_CACHE_MAX:
+                _EMBED_CACHE.clear()
+            for k, v in zip(keys, vecs):
+                _EMBED_CACHE[k] = v
+        return vecs, {"provider": self.provider_name, "used_external_embeddings": True, "fallback_used": False, "cache_hit": False}
 
     def generate_recommendations(
         self,
@@ -314,7 +336,7 @@ class GeminiProvider(_BaseHTTPLLMProvider):
     def _chat_json(self, system_prompt: str, user_prompt: str) -> Tuple[Optional[Any], Optional[str]]:
         if not self.api_key:
             return None, "missing_api_key"
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         resp, err = _post_json_with_retry(
             url,
             {
@@ -322,6 +344,7 @@ class GeminiProvider(_BaseHTTPLLMProvider):
                 "contents": [{"parts": [{"text": user_prompt}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
             },
+            headers={"x-goog-api-key": self.api_key},
             timeout=self.timeout,
         )
         if err or not resp:
@@ -331,6 +354,29 @@ class GeminiProvider(_BaseHTTPLLMProvider):
             return _extract_json_block(text), None
         except (KeyError, IndexError, TypeError):
             return None, "malformed_gemini_response"
+
+    def _embed_http(self, texts: List[str]) -> Tuple[Optional[List[List[float]]], Optional[str]]:
+        if not self.api_key:
+            return None, "missing_api_key"
+        embed_model = os.getenv("GEMINI_EMBED_MODEL") or "text-embedding-004"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{embed_model}:batchEmbedContents"
+        requests_payload = [
+            {"model": f"models/{embed_model}", "content": {"parts": [{"text": t[:4000]}]}}
+            for t in texts
+        ]
+        resp, err = _post_json_with_retry(
+            url,
+            {"requests": requests_payload},
+            headers={"x-goog-api-key": self.api_key},
+            timeout=self.timeout,
+        )
+        if err or not resp:
+            return None, err
+        try:
+            vecs = [item["values"] for item in resp["embeddings"]]
+            return vecs, None
+        except (KeyError, TypeError):
+            return None, "malformed_gemini_embeddings"
 
 
 class OpenAIProvider(_BaseHTTPLLMProvider):
