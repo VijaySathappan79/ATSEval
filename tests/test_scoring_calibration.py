@@ -7,7 +7,7 @@ def _assert_invariants(res):
     w_sum = sum(Decimal(str(v["weight"])) for v in ledger.values())
     assert w_sum == Decimal("1.00")
     assert 0.0 <= res["overall_score"] <= res["projected_score"] <= 100.0
-    assert (res["projected_score"] - res["overall_score"]) <= 15.01
+    assert round(res["projected_score"] - res["overall_score"], 2) <= 15.0
 
 
 def test_calibration_weak_unquantified_resume():

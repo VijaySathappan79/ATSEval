@@ -737,7 +737,7 @@ def compute_seven_axis_ledger(
     )
     q_count_pts = min(35.0, q_count * 8.75)
     q_ratio_pts = 15.0 * (q_count / max(1, total_b)) if q_count > 0 else 0.0
-    q_div_pts = min(10.0, outcome_cats * 3.5)
+    q_div_pts = min(10.0, outcome_cats * 5.0)
     verb_pts = min(30.0, strong_count * 5.0)
     impact_raw = (
         q_count_pts
@@ -843,7 +843,14 @@ def compute_seven_axis_ledger(
             [f"{q_count} quantified bullet(s), {strong_count} strong verb(s)"] if final_impact_score is not None else ["Not scored: no experience or project bullets found"],
             impact_deductions if final_impact_score is not None else [],
         ),
-        "evidence_consistency": (consistency_score, [f"{len(consistency_data['cross_validated_skills'])} cross-validated skill(s)"], consistency_deductions),
+        "evidence_consistency": (
+            consistency_score,
+            [
+                f"{len(consistency_data['cross_validated_skills'])} cross-validated skill(s)",
+                f"AI semantic coherence={consistency_data.get('ai_semantic_coherence', 0)}%",
+            ],
+            consistency_deductions,
+        ),
         "structure_timeline": (structure_score, [f"Rating={structure_rating_label}, {present_core}/{len(core_sections)} core sections"], structure_deductions_final),
         "ocr_hygiene": (ocr_score, [f"{word_count} cleaned words, {len(ocr_issues)} OCR issue(s)"], ocr_deductions),
         "contact_completeness": (contact_score, [f"Detected: {', '.join(k for k in req_fields + opt_fields if contact.get(k)) or 'none'}"], contact_deductions),

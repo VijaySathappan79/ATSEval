@@ -227,13 +227,24 @@ def analyze(
         quantified_re=QUANTIFIED_RE,
         line_preserved_sections=line_preserved_sections,
     )
-    # Extend evidence_consistency using configured consistency_weights without double-counting
-    cw = cfg.consistency_weights
+    # Extend evidence_consistency with AI semantic coherence + relevance without employer-prestige bias
+    sem_engine = get_semantic_engine()
+    role_neutral_text = " ".join(
+        [
+            " ".join(str(k["keyword"]) for k in weighted_keywords),
+            section_texts.get("summary", ""),
+            section_texts.get("projects", ""),
+        ]
+    ).strip() or flat_text
+    sem_role_matches = sem_engine.match_role_competencies(role_neutral_text, top_k=3)
+    ai_coherence_pct = min(100.0, round(float(sem_role_matches[0]["semantic_score"]) * 115.0, 2)) if sem_role_matches else 50.0
     combined_consistency = round(
-        float(cw.get("corroboration", 0.4)) * consistency_score
-        + float(cw.get("relevance", 0.6)) * float(relevance_data["evidence_consistency_score"]),
+        0.35 * consistency_score
+        + 0.45 * float(relevance_data["evidence_consistency_score"])
+        + 0.20 * ai_coherence_pct,
         2,
     )
+    consistency_data["ai_semantic_coherence"] = ai_coherence_pct
     consistency_data["relevance_score_out_of_10"] = relevance_data["relevance_score_out_of_10"]
     consistency_data["relevance_analysis"] = relevance_data
     consistency_score = combined_consistency
@@ -305,7 +316,6 @@ def analyze(
 
     # 7. AI-Native Structured Extraction, Semantic Intelligence & Personalized Guidance
     ai_provider = get_ai_provider()
-    sem_engine = get_semantic_engine()
     structured_extraction, extraction_meta = extract_structured_resume(
         resume_text=resume_text,
         flat_text=flat_text,
@@ -318,7 +328,6 @@ def analyze(
         line_preserved_sections=line_preserved_sections,
         ai_provider=ai_provider,
     )
-    sem_role_matches = sem_engine.match_role_competencies(flat_text, top_k=3)
     jd_sem_alignment = (
         sem_engine.score_jd_semantic_alignment(
             flat_text,
