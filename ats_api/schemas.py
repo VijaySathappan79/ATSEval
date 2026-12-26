@@ -84,6 +84,7 @@ class AnalyzeResponse(BaseModel):
     projected_score_breakdown: Dict[str, Any] = Field(default_factory=dict)
     score_ledger: Dict[str, DimensionLedger] = Field(default_factory=dict)
     inferred_profile: Optional[InferredProfile] = None
+    recommended_roles: List[Dict[str, Any]] = Field(default_factory=list)
     extracted_entities: Dict[str, List[str]] = Field(default_factory=dict)
     weighted_keywords: List[WeightedKeyword] = Field(default_factory=list)
     job_alignment: Optional[Dict[str, Any]] = None

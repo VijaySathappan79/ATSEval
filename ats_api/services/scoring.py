@@ -246,11 +246,22 @@ def compute_weighted_keywords(
         float(kw_cfg["stuffing_penalty_cap"]),
         len(stuffed_keywords) * float(kw_cfg["stuffing_penalty_per_term"]),
     )
-    skill_depth_score = (
-        _round2(max(0.0, min(100.0, (total_raw / target_raw) * 100.0) - stuffing_penalty))
+    skill_depth_raw = (
+        max(0.0, min(100.0, (total_raw / target_raw) * 100.0) - stuffing_penalty)
         if rows
         else 0.0
     )
+    # Prevent keyword-list dumping from earning 100% when many technical skills lack Experience/Projects usage
+    tech_rows = [r for r in rows if str(r["category"]) in {"hard_skill", "tool_framework"}]
+    if tech_rows:
+        applied_tech = sum(
+            1 for r in tech_rows
+            if "experience" in r["sections_found"] or "projects" in r["sections_found"]
+        )
+        app_ratio = applied_tech / len(tech_rows)
+        if app_ratio < 0.75:
+            skill_depth_raw *= (0.72 + 0.28 * (app_ratio / 0.75))
+    skill_depth_score = _round2(max(0.0, min(100.0, skill_depth_raw)))
 
     if total_raw > 0:
         scale = skill_depth_score / total_raw
@@ -698,16 +709,20 @@ def compute_seven_axis_ledger(
 
     # 2. impact_execution
     q_count = int(impact_analysis["quantified_bullets_count"])
+    total_b = int(bullet_diagnostics.get("bullet_count", 0))
     strong_count = len(impact_analysis["strong_action_verbs_found"])
     weak_count = len(impact_analysis["weak_phrases_found"])
     avg_b_words = float(bullet_diagnostics["average_bullet_words"])
     clarity_pts = (
         float(imp_cfg["optimal_clarity_points"])
         if float(imp_cfg["optimal_bullet_words_min"]) <= avg_b_words <= float(imp_cfg["optimal_bullet_words_max"])
-        else (float(imp_cfg["fallback_clarity_points"]) if bullet_diagnostics["bullet_count"] > 0 and avg_b_words >= 6.0 else 0.0)
+        else (float(imp_cfg["fallback_clarity_points"]) if total_b > 0 and avg_b_words >= 6.0 else 0.0)
     )
+    q_count_pts = min(35.0, q_count * 8.75)
+    q_ratio_pts = 15.0 * (q_count / max(1, total_b)) if q_count > 0 else 0.0
     impact_raw = (
-        min(float(imp_cfg["quantified_bullets_cap"]), q_count * float(imp_cfg["points_per_quantified_bullet"]))
+        q_count_pts
+        + q_ratio_pts
         + min(float(imp_cfg["strong_verbs_cap"]), strong_count * float(imp_cfg["points_per_strong_verb"]))
         + clarity_pts
         - min(float(imp_cfg["weak_phrase_penalty_cap"]), weak_count * float(imp_cfg["penalty_per_weak_phrase"]))

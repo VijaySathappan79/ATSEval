@@ -335,6 +335,30 @@ def analyze(
         if missing_kw_targets
         else []
     )
+
+    # Build actionable "Recommended Roles to Apply" using semantic matches + RAG role benchmarks
+    resume_kw_lower = {str(k["keyword"]).casefold() for k in weighted_keywords}
+    recommended_roles: List[Dict[str, Any]] = []
+    for rm in sem_role_matches:
+        r_name = str(rm["role"])
+        sem_pct = round(min(99.0, max(15.0, float(rm["semantic_score"]) * 115.0)), 1)
+        bench = kb.role_benchmarks.get(r_name, {})
+        core = list(bench.get("core_skills", []))
+        matched_core = [s for s in core if s.casefold() in resume_kw_lower]
+        missing_core = [s for s in core if s.casefold() not in resume_kw_lower][:5]
+        fit_label = "Strong Fit" if sem_pct >= 70.0 else ("Moderate Fit" if sem_pct >= 45.0 else "Partial Fit")
+        recommended_roles.append({
+            "role": r_name,
+            "fit_score": sem_pct,
+            "fit_label": fit_label,
+            "matched_core_skills": matched_core,
+            "missing_core_skills": missing_core,
+        })
+    if mode == "resume_only" and recommended_roles and "role_alignment" in score_ledger:
+        top_str = ", ".join(f"{r['role']} ({r['fit_score']}%)" for r in recommended_roles[:3])
+        score_ledger["role_alignment"]["evidence_used"] = [
+            f"Recommended roles to apply: {top_str}"
+        ]
     ai_guidance = generate_ai_intelligence_insights(
         extraction=structured_extraction,
         likely_role=likely_role,
@@ -385,6 +409,7 @@ def analyze(
             "estimated_years_experience": timeline_checks["estimated_years_experience"],
             "experience_derivation": timeline_checks["derivation"],
         },
+        "recommended_roles": recommended_roles,
         "extracted_entities": extracted_entities,
         "weighted_keywords": weighted_keywords,
         "job_alignment": job_alignment,

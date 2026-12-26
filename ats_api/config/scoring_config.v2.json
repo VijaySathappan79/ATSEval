@@ -50,7 +50,7 @@
     "applied_only_multiplier": 1.15,
     "diminishing_returns_max_freq": 4,
     "diminishing_returns_step": 0.25,
-    "target_raw_points": 34.0,
+    "target_raw_points": 42.0,
     "stuffing_threshold": 8,
     "stuffing_penalty_per_term": 5.0,
     "stuffing_penalty_cap": 15.0
