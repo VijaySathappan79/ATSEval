@@ -252,7 +252,15 @@ def build_recommendations(
 
     selected = capped_suggestions[:top_n] if top_n > 0 else []
 
-    projected_score = min(100.0, _r2(overall_score + sum(float(s["estimated_gain"]) for s in selected)))
+    raw_total_gain = sum(float(s["estimated_gain"]) for s in selected)
+    max_realistic_gain = min(15.0, max(0.0, 100.0 - overall_score))
+    if raw_total_gain > max_realistic_gain and raw_total_gain > 0:
+        scale_g = max_realistic_gain / raw_total_gain
+        for s in selected:
+            s["estimated_gain"] = _r2(float(s["estimated_gain"]) * scale_g)
+        raw_total_gain = sum(float(s["estimated_gain"]) for s in selected)
+
+    projected_score = min(100.0, _r2(overall_score + raw_total_gain))
     assumptions = [
         "Hypothetical estimate: projected score sums rubric-derived gains for the selected applicable suggestions and caps at 100.00.",
         "Assumes all added skills, metrics, and sections reflect truthful candidate experience.",

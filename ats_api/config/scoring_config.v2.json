@@ -2,21 +2,21 @@
   "version": "2.0.0",
   "mode_weights": {
     "resume_only": {
-      "skill_depth": "0.25",
-      "impact_execution": "0.25",
-      "evidence_consistency": "0.15",
-      "structure_timeline": "0.15",
-      "ocr_hygiene": "0.12",
-      "contact_completeness": "0.08",
+      "skill_depth": "0.28",
+      "impact_execution": "0.30",
+      "evidence_consistency": "0.20",
+      "structure_timeline": "0.10",
+      "ocr_hygiene": "0.07",
+      "contact_completeness": "0.05",
       "role_alignment": "0.00"
     },
     "job_description": {
-      "skill_depth": "0.18",
-      "impact_execution": "0.18",
-      "evidence_consistency": "0.12",
-      "structure_timeline": "0.12",
-      "ocr_hygiene": "0.08",
-      "contact_completeness": "0.06",
+      "skill_depth": "0.20",
+      "impact_execution": "0.22",
+      "evidence_consistency": "0.14",
+      "structure_timeline": "0.09",
+      "ocr_hygiene": "0.05",
+      "contact_completeness": "0.04",
       "role_alignment": "0.26"
     }
   },
@@ -50,7 +50,7 @@
     "applied_only_multiplier": 1.15,
     "diminishing_returns_max_freq": 4,
     "diminishing_returns_step": 0.25,
-    "target_raw_points": 42.0,
+    "target_raw_points": 36.0,
     "stuffing_threshold": 8,
     "stuffing_penalty_per_term": 5.0,
     "stuffing_penalty_cap": 15.0

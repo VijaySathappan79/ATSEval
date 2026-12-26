@@ -213,6 +213,8 @@ def compute_weighted_keywords(
             weight *= float(kw_cfg["cross_validated_multiplier"])
         elif in_applied:
             weight *= float(kw_cfg["applied_only_multiplier"])
+        elif in_skills:
+            weight *= 0.55
 
         if freq >= stuffing_thresh:
             stuffed_keywords.append(term)
@@ -251,7 +253,7 @@ def compute_weighted_keywords(
         if rows
         else 0.0
     )
-    # Prevent keyword-list dumping from earning 100% when many technical skills lack Experience/Projects usage
+    # Prevent keyword-list dumping from earning high scores without Experience/Projects usage
     tech_rows = [r for r in rows if str(r["category"]) in {"hard_skill", "tool_framework"}]
     if tech_rows:
         applied_tech = sum(
@@ -259,8 +261,12 @@ def compute_weighted_keywords(
             if "experience" in r["sections_found"] or "projects" in r["sections_found"]
         )
         app_ratio = applied_tech / len(tech_rows)
-        if app_ratio < 0.75:
-            skill_depth_raw *= (0.72 + 0.28 * (app_ratio / 0.75))
+        if applied_tech == 0:
+            skill_depth_raw = min(skill_depth_raw, 52.0)
+        elif app_ratio < 0.80:
+            skill_depth_raw *= (0.72 + 0.28 * (app_ratio / 0.80))
+    if skill_depth_raw > 80.0:
+        skill_depth_raw = 80.0 + (skill_depth_raw - 80.0) * 0.72
     skill_depth_score = _round2(max(0.0, min(100.0, skill_depth_raw)))
 
     if total_raw > 0:
@@ -548,9 +554,9 @@ def evaluate_evidence_consistency(
         corroboration_ratio = len(cross_validated) / total_tech
         base_score = 45.0 + corroboration_ratio * 55.0
     elif any("experience" in k["sections_found"] or "projects" in k["sections_found"] for k in weighted_keywords):
-        base_score = 75.0
+        base_score = 74.0
     else:
-        base_score = 40.0
+        base_score = 42.0
 
     deduction = min(20.0, len(timeline_checks.get("formatting_issues", [])) * 8.0)
     score = _round2(max(0.0, min(100.0, base_score - deduction)))
@@ -707,8 +713,19 @@ def compute_seven_axis_ledger(
     imp_cfg = scoring_cfg.impact_weights
     rd_cfg = scoring_cfg.readability_weights
 
-    # 2. impact_execution
+    # 2. impact_execution (requires quantified volume, ratio, outcome diversity, and strong verbs)
     q_count = int(impact_analysis["quantified_bullets_count"])
+    q_examples = " ".join(str(x) for x in impact_analysis.get("quantified_examples", []))
+    outcome_cats = sum(
+        1 for pat in (
+            r"%|percent",
+            r"\b(?:ms|s|sec|seconds?|min|minutes?|hrs?|hours?)\b",
+            r"\b(?:users?|clients?|requests?|reqs?|rps|qps|records?|queries?|items?)\b",
+            r"(?:₹|\$|€|£|\bcost|\brevenue|\bsavings?)",
+            r"\b(?:test\s+cases?|bugs?|defects?|coverage|f1|auc|accuracy)\b",
+        )
+        if re.search(pat, q_examples, re.I)
+    )
     total_b = int(bullet_diagnostics.get("bullet_count", 0))
     strong_count = len(impact_analysis["strong_action_verbs_found"])
     weak_count = len(impact_analysis["weak_phrases_found"])
@@ -720,13 +737,18 @@ def compute_seven_axis_ledger(
     )
     q_count_pts = min(35.0, q_count * 8.75)
     q_ratio_pts = 15.0 * (q_count / max(1, total_b)) if q_count > 0 else 0.0
+    q_div_pts = min(10.0, outcome_cats * 3.5)
+    verb_pts = min(30.0, strong_count * 5.0)
     impact_raw = (
         q_count_pts
         + q_ratio_pts
-        + min(float(imp_cfg["strong_verbs_cap"]), strong_count * float(imp_cfg["points_per_strong_verb"]))
+        + q_div_pts
+        + verb_pts
         + clarity_pts
         - min(float(imp_cfg["weak_phrase_penalty_cap"]), weak_count * float(imp_cfg["penalty_per_weak_phrase"]))
     )
+    if impact_raw > 78.0:
+        impact_raw = 78.0 + (impact_raw - 78.0) * 0.72
     impact_score = _round2(max(0.0, min(100.0, impact_raw)))
 
     # 4. structure_timeline (uses the unified 100-point structure rating)
